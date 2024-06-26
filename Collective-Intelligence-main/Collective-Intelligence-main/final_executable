@@ -1,0 +1,23 @@
+from sys import path
+from assignment_2.fox import Fox
+path.append('/home/alex/Documents/GitHub/Collective-Intelligence/')
+path.append('/home/alex/Documents/GitHub/Collective-Intelligence/assignment_0')
+path.append('/home/alex/Documents/GitHub/Collective-Intelligence/assignment_2')
+print(path)
+from assignment_0.flocking2 import FlockingConfig, FlockingLive, Bird
+
+n_agents: int = 120
+(
+    FlockingLive(
+        FlockingConfig(
+            image_rotation=True,
+            movement_speed=6,
+            radius=150,
+            seed=20,
+        )
+    )
+    .batch_spawn_agents(n_agents, Fox, images=["images/bird.png"])
+    .spawn_site("images/bubble-full.png", 300, 200)
+    .spawn_site("images/bubble-full.png", 500, 500)
+    .run()
+)
